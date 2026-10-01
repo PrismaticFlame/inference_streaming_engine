@@ -1,9 +1,10 @@
 import os
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from kafka import KafkaProducer
+from kafka.errors import KafkaError
 from transformers import AutoTokenizer
 
 from inference_engine.schemas import InferenceRequest
@@ -46,5 +47,8 @@ def generate(body: GenerateBody):
         top_p=body.top_p,
         seq_len_bucket=bucket_for(len(tokens)),
     )
-    app.state.producer.send(TOPIC, value=req.to_json()).get(timeout=10)
+    try:
+        app.state.producer.send(TOPIC, value=req.to_json()).get(timeout=5)
+    except KafkaError:
+        raise HTTPException(status_code=503, detail="Request queue unavailable, try again later.")
     return {"request_id": req.request_id}
