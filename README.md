@@ -11,7 +11,7 @@
 ![Grafana](https://img.shields.io/badge/grafana-%23F46800.svg?style=for-the-badge&logo=grafana&logoColor=white)
 ![nVIDIA](https://img.shields.io/badge/cuda-%23000000.svg?style=for-the-badge&logo=nVIDIA&logoColor=green)
 
-**Self created serving layer for a transformer model. *Idea* given by Claude Opus 4.8. *Implementation* done by me.**
+Self created serving layer for a transformer model.
 
 ## Architecture
 
